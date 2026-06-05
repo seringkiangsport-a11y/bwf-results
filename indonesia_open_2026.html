@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POLYTRON Indonesia Open 2026 — Live Results</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #071a3e;
+    --blue: #1040a0;
+    --accent: #f7c700;
+    --red: #e53030;
+    --white: #ffffff;
+    --off: #f2f4f8;
+    --muted: #8a96aa;
+    --border: #d0d8e8;
+    --card: #ffffff;
+    --green: #1a8a3a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--off);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(7,26,62,0.3);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .logo-area { display: flex; align-items: center; gap: 12px; }
+  .logo-badge {
+    background: var(--accent);
+    color: var(--navy);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: .12em;
+    padding: 4px 10px;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+  .logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: .04em;
+  }
+  .logo-text span { color: var(--accent); }
+
+  /* API KEY BAR */
+  .api-bar {
+    background: rgba(255,255,255,0.05);
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .api-bar label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    white-space: nowrap;
+  }
+  .api-bar input {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    letter-spacing: .05em;
+  }
+  .api-bar input::placeholder { color: rgba(255,255,255,0.3); }
+  .api-bar input:focus { outline: none; border-color: var(--accent); }
+  .btn-save {
+    background: var(--accent);
+    color: var(--navy);
+    border: none;
+    border-radius: 6px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Barlow', sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-save:hover { background: #ffd930; }
+
+  /* TOURNAMENT HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    padding: 28px 24px 20px;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(247,199,0,0.08);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: 60px;
+    bottom: -30px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(247,199,0,0.05);
+  }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: .02em;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    position: relative;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+  /* DATE TABS */
+  .tabs-wrap {
+    background: var(--white);
+    border-bottom: 2px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+  .day-tab {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 18px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color .15s, border-color .15s;
+    margin-bottom: -2px;
+  }
+  .day-tab:hover { color: var(--blue); }
+  .day-tab.active { color: var(--navy); border-bottom-color: var(--accent); }
+  .day-tab.today::after {
+    content: '●';
+    font-size: 8px;
+    color: var(--red);
+    margin-left: 4px;
+    vertical-align: super;
+  }
+
+  /* FILTERS */
+  .filters-bar {
+    background: var(--white);
+    padding: 10px 24px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .filter-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+  .fchip {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .06em;
+    padding: 4px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: var(--off);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .fchip:hover { border-color: var(--blue); color: var(--blue); }
+  .fchip.active { background: var(--navy); color: var(--accent); border-color: var(--navy); }
+
+  /* MAIN CONTENT */
+  .main { max-width: 760px; margin: 0 auto; padding: 20px 16px 40px; }
+
+  /* REFRESH BAR */
+  .action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .round-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: .05em;
+    color: var(--navy);
+  }
+  .btn-refresh {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Barlow', sans-serif;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+  }
+  .btn-refresh:hover { background: var(--navy); }
+  .btn-refresh:active { transform: scale(0.97); }
+  .btn-refresh:disabled { background: var(--muted); cursor: not-allowed; }
+  .spin { animation: spin .7s linear infinite; display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .last-updated {
+    font-size: 12px;
+    color: var(--muted);
+    align-self: center;
+  }
+
+  /* CATEGORY GROUP */
+  .cat-group { margin-bottom: 24px; }
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .cat-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: .1em;
+    background: var(--navy);
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .cat-name { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+  /* MATCH CARD */
+  .match-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    transition: box-shadow .15s;
+  }
+  .match-card:hover { box-shadow: 0 4px 16px rgba(7,26,62,0.08); }
+  .match-status-bar {
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .status-live { background: #fff0f0; color: var(--red); border-bottom: 1px solid #ffd0d0; }
+  .status-upcoming { background: #f5f7ff; color: #4060c0; border-bottom: 1px solid #dde4f8; }
+  .status-done { background: #f0fff4; color: var(--green); border-bottom: 1px solid #b8e8c8; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  .match-body { padding: 12px 14px; }
+  .player-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+  }
+  .player-row + .player-row { border-top: 1px dashed var(--border); }
+  .pflag { font-size: 18px; width: 24px; text-align: center; flex-shrink: 0; }
+  .pname {
+    flex: 1;
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 400;
+  }
+  .pname.winner {
+    font-weight: 600;
+  }
+  .pname.winner::after {
+    content: ' ✓';
+    color: var(--green);
+    font-size: 12px;
+  }
+  .pscores { display: flex; gap: 5px; }
+  .game-score {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    min-width: 24px;
+    text-align: center;
+    padding: 2px 4px;
+    border-radius: 4px;
+    color: var(--muted);
+    background: var(--off);
+  }
+  .game-score.win-set { color: var(--navy); background: #e8edf8; }
+
+  /* LOADING / ERROR */
+  .state-box {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+  }
+  .state-box .icon { font-size: 36px; margin-bottom: 12px; }
+  .state-box p { font-size: 14px; line-height: 1.6; }
+  .state-box.error { color: var(--red); }
+  .spinner-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .spinner {
+    width: 32px; height: 32px;
+    border: 3px solid var(--border);
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+  }
+
+  /* SETUP GUIDE */
+  .setup-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .setup-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--navy);
+  }
+  .setup-steps { list-style: none; counter-reset: step; }
+  .setup-steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #444;
+  }
+  .setup-steps li::before {
+    content: counter(step);
+    background: var(--blue);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 12px;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .setup-steps a { color: var(--blue); }
+  code {
+    background: var(--off);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 12px;
+    font-family: monospace;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="logo-area">
+      <span class="logo-badge">Super 1000</span>
+      <span class="logo-text">BWF <span>Indonesia Open</span></span>
+    </div>
+    <span style="font-size:12px;color:rgba(255,255,255,0.4);">Live Results</span>
+  </div>
+  <div class="api-bar">
+    <label for="apikey">🔑 Anthropic API Key:</label>
+    <input type="password" id="apikey" placeholder="sk-ant-api03-..." />
+    <button class="btn-save" onclick="saveKey()">Simpan</button>
+    <span id="key-status" style="font-size:12px;color:rgba(255,255,255,0.5);"></span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-title">POLYTRON Indonesia Open 2026</div>
+  <div class="hero-meta">
+    <span>📅 02–07 Juni 2026</span>
+    <span>📍 Istora Senayan, Jakarta</span>
+    <span>🏆 USD 1,450,000</span>
+  </div>
+</div>
+
+<div class="tabs-wrap" id="dateTabs"></div>
+
+<div class="filters-bar">
+  <span class="filter-label">Kategori:</span>
+  <button class="fchip active" onclick="setFilter('ALL')">Semua</button>
+  <button class="fchip" onclick="setFilter('MS')">MS</button>
+  <button class="fchip" onclick="setFilter('WS')">WS</button>
+  <button class="fchip" onclick="setFilter('MD')">MD</button>
+  <button class="fchip" onclick="setFilter('WD')">WD</button>
+  <button class="fchip" onclick="setFilter('XD')">XD</button>
+</div>
+
+<div class="main">
+  <div class="action-bar">
+    <div>
+      <div class="round-title" id="roundTitle">Perempat Final — 5 Juni 2026</div>
+      <div class="last-updated" id="lastUpdated"></div>
+    </div>
+    <button class="btn-refresh" id="refreshBtn" onclick="fetchResults()">
+      <span id="refreshIcon">↻</span> Fetch Data Terbaru
+    </button>
+  </div>
+  <div id="resultsArea">
+    <div class="setup-card">
+      <h3>⚙️ Cara Penggunaan</h3>
+      <ol class="setup-steps">
+        <li>Dapatkan API key dari <a href="https://console.anthropic.com/keys" target="_blank">console.anthropic.com/keys</a></li>
+        <li>Masukkan API key di kolom atas (format: <code>sk-ant-api03-...</code>), lalu klik <strong>Simpan</strong></li>
+        <li>Pilih tanggal & kategori yang ingin dilihat</li>
+        <li>Klik tombol <strong>Fetch Data Terbaru</strong> — Claude akan search otomatis ke internet</li>
+        <li>Data akan muncul dalam beberapa detik. Klik refresh kapan saja untuk update!</li>
+      </ol>
+    </div>
+    <div class="state-box">
+      <div class="icon">🏸</div>
+      <p>Masukkan API key di atas lalu klik <strong>Fetch Data Terbaru</strong><br>untuk mengambil hasil pertandingan.</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Data diambil secara real-time via Claude AI · BWF Indonesia Open 2026 · Istora Senayan Jakarta
+</div>
+
+<script>
+const DATES = [
+  { date: '2026-06-02', label: '02 Jun', round: 'Babak 32 Besar' },
+  { date: '2026-06-03', label: '03 Jun', round: 'Babak 32 Besar' },
+  { date: '2026-06-04', label: '04 Jun', round: 'Babak 16 Besar' },
+  { date: '2026-06-05', label: '05 Jun', round: 'Perempat Final', today: true },
+  { date: '2026-06-06', label: '06 Jun', round: 'Semifinal' },
+  { date: '2026-06-07', label: '07 Jun', round: 'Final' },
+];
+
+let activeDate = '2026-06-05';
+let activeFilter = 'ALL';
+let apiKey = localStorage.getItem('bwf_api_key') || '';
+
+// Init
+if (apiKey) {
+  document.getElementById('apikey').value = '•'.repeat(20);
+  document.getElementById('key-status').textContent = '✓ API key tersimpan';
+}
+
+// Build date tabs
+const tabsWrap = document.getElementById('dateTabs');
+DATES.forEach(d => {
+  const btn = document.createElement('button');
+  btn.className = 'day-tab' + (d.today ? ' today' : '') + (d.date === activeDate ? ' active' : '');
+  btn.textContent = d.label;
+  btn.onclick = () => selectDate(d.date);
+  tabsWrap.appendChild(btn);
+});
+
+function saveKey() {
+  const val = document.getElementById('apikey').value.trim();
+  if (!val || val.startsWith('•')) return;
+  apiKey = val;
+  localStorage.setItem('bwf_api_key', val);
+  document.getElementById('apikey').value = '•'.repeat(20);
+  document.getElementById('key-status').textContent = '✓ Tersimpan!';
+  setTimeout(() => document.getElementById('key-status').textContent = '✓ API key tersimpan', 2000);
+}
+
+function selectDate(date) {
+  activeDate = date;
+  document.querySelectorAll('.day-tab').forEach((t, i) => {
+    t.classList.toggle('active', DATES[i].date === date);
+  });
+  const d = DATES.find(x => x.date === date);
+  document.getElementById('roundTitle').textContent = `${d.round} — ${d.label} 2026`;
+}
+
+function setFilter(f) {
+  activeFilter = f;
+  document.querySelectorAll('.fchip').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim() === (f === 'ALL' ? 'Semua' : f));
+  });
+}
+
+async function fetchResults() {
+  if (!apiKey) {
+    alert('Masukkan API key Anthropic terlebih dahulu!');
+    return;
+  }
+
+  const btn = document.getElementById('refreshBtn');
+  const icon = document.getElementById('refreshIcon');
+  btn.disabled = true;
+  icon.className = 'spin';
+  icon.textContent = '↻';
+
+  document.getElementById('resultsArea').innerHTML = `
+    <div class="spinner-wrap">
+      <div class="spinner"></div>
+      <p>Claude sedang mencari data pertandingan dari BWF...</p>
+    </div>`;
+
+  const d = DATES.find(x => x.date === activeDate);
+  const filterNote = activeFilter !== 'ALL' ? ` khusus kategori ${activeFilter}` : '';
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true',
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 2000,
+        tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+        system: `Kamu adalah asisten yang mengambil data hasil pertandingan bulu tangkis BWF Indonesia Open 2026.
+Cari hasil pertandingan untuk tanggal yang diminta, lalu kembalikan HANYA JSON valid (tanpa backtick, tanpa markdown, tanpa teks apapun di luar JSON).
+
+Format JSON:
+{
+  "round": "nama babak",
+  "matches": [
+    {
+      "category": "MS",
+      "player1": {"name": "Nama Pemain", "country": "INA", "flag": "🇮🇩", "seed": 1},
+      "player2": {"name": "Nama Pemain", "country": "JPN", "flag": "🇯🇵", "seed": null},
+      "scores": [{"p1": 21, "p2": 18}, {"p1": 19, "p2": 21}, {"p1": 21, "p2": 15}],
+      "winner": 1,
+      "status": "done",
+      "time": "09.50 WIB"
+    }
+  ]
+}
+
+status: "done" = selesai, "live" = sedang berlangsung, "upcoming" = belum main.
+Untuk doubles gunakan "Nama1 / Nama2" pada field name.
+Gunakan flag emoji sesuai negara.
+seed boleh null jika tidak ada info.
+Jika tidak ada data untuk tanggal ini, kembalikan {"round":"","matches":[]}.
+HANYA JSON, tidak ada teks lain sama sekali.`,
+        messages: [{
+          role: 'user',
+          content: `Cari dan tampilkan semua hasil pertandingan BWF POLYTRON Indonesia Open 2026 tanggal ${activeDate}${filterNote}. 
+Sumber: https://bwfworldtour.bwfbadminton.com/tournament/5528/polytron-indonesia-open-2026/results/${activeDate}
+Juga cari dari sumber berita lain jika perlu.`
+        }]
+      })
+    });
+
+    if (!resp.ok) {
+      const err = await resp.json();
+      throw new Error(err.error?.message || `HTTP ${resp.status}`);
+    }
+
+    const data = await resp.json();
+    const texts = data.content.filter(b => b.type === 'text').map(b => b.text).join('');
+    const clean = texts.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(clean);
+
+    renderMatches(parsed.matches || [], parsed.round || d.round);
+    document.getElementById('lastUpdated').textContent = 'Diperbarui: ' + new Date().toLocaleString('id-ID');
+
+  } catch (e) {
+    document.getElementById('resultsArea').innerHTML = `
+      <div class="state-box error">
+        <div class="icon">⚠️</div>
+        <p><strong>Gagal mengambil data</strong><br>${e.message}</p>
+        <p style="margin-top:8px;font-size:12px;">Pastikan API key benar dan punya kuota.</p>
+      </div>`;
+  } finally {
+    btn.disabled = false;
+    icon.className = '';
+    icon.textContent = '↻';
+  }
+}
+
+function getFlagFromCode(code) {
+  const map = {
+    INA:'🇮🇩',CHN:'🇨🇳',JPN:'🇯🇵',KOR:'🇰🇷',MAS:'🇲🇾',
+    THA:'🇹🇭',IND:'🇮🇳',DEN:'🇩🇰',ENG:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',TPE:'🇹🇼',
+    HKG:'🇭🇰',SGP:'🇸🇬',GBR:'🇬🇧',FRA:'🇫🇷',CAN:'🇨🇦',
+    AUS:'🇦🇺',NED:'🇳🇱',USA:'🇺🇸',GER:'🇩🇪',VIE:'🇻🇳',
+  };
+  return map[code] || '🏳️';
+}
+
+function renderMatches(matches, roundName) {
+  const area = document.getElementById('resultsArea');
+
+  let filtered = matches;
+  if (activeFilter !== 'ALL') filtered = matches.filter(m => m.category === activeFilter);
+
+  if (filtered.length === 0) {
+    area.innerHTML = `<div class="state-box"><div class="icon">📭</div><p>Tidak ada data pertandingan untuk tanggal / kategori ini.</p></div>`;
+    return;
+  }
+
+  // Group by category
+  const catOrder = ['MS','WS','MD','WD','XD'];
+  const catNames = { MS:'Men Singles', WS:'Women Singles', MD:'Men Doubles', WD:'Women Doubles', XD:'Mixed Doubles' };
+  const groups = {};
+  filtered.forEach(m => {
+    if (!groups[m.category]) groups[m.category] = [];
+    groups[m.category].push(m);
+  });
+
+  let html = '';
+  const cats = catOrder.filter(c => groups[c]);
+  cats.forEach(cat => {
+    html += `<div class="cat-group">
+      <div class="cat-header">
+        <span class="cat-badge">${cat}</span>
+        <span class="cat-name">${catNames[cat] || cat} · ${roundName}</span>
+      </div>`;
+
+    groups[cat].forEach(m => {
+      const flag1 = m.player1.flag || getFlagFromCode(m.player1.country);
+      const flag2 = m.player2.flag || getFlagFromCode(m.player2.country);
+      const seed1 = m.player1.seed ? ` <span style="font-size:11px;color:var(--muted)">(${m.player1.seed})</span>` : '';
+      const seed2 = m.player2.seed ? ` <span style="font-size:11px;color:var(--muted)">(${m.player2.seed})</span>` : '';
+
+      let statusBar = '';
+      if (m.status === 'live') {
+        statusBar = `<div class="match-status-bar status-live"><span class="live-dot"></span>LIVE${m.time ? ' · ' + m.time : ''}</div>`;
+      } else if (m.status === 'upcoming') {
+        statusBar = `<div class="match-status-bar status-upcoming">⏰ ${m.time || 'Belum dimulai'}</div>`;
+      } else {
+        statusBar = `<div class="match-status-bar status-done">✓ Selesai</div>`;
+      }
+
+      const buildScores = (idx) => (m.scores || []).map(s => {
+        const myScore = idx === 1 ? s.p1 : s.p2;
+        const oppScore = idx === 1 ? s.p2 : s.p1;
+        const won = myScore > oppScore;
+        return `<span class="game-score ${won ? 'win-set' : ''}">${myScore}</span>`;
+      }).join('');
+
+      html += `<div class="match-card">
+        ${statusBar}
+        <div class="match-body">
+          <div class="player-row">
+            <span class="pflag">${flag1}</span>
+            <span class="pname ${m.winner === 1 ? 'winner' : ''}">${m.player1.name}${seed1}</span>
+            <div class="pscores">${buildScores(1)}</div>
+          </div>
+          <div class="player-row">
+            <span class="pflag">${flag2}</span>
+            <span class="pname ${m.winner === 2 ? 'winner' : ''}">${m.player2.name}${seed2}</span>
+            <div class="pscores">${buildScores(2)}</div>
+          </div>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+  });
+
+  area.innerHTML = html;
+}
+</script>
+</body>
+</html>
